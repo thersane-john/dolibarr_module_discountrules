@@ -111,6 +111,7 @@ if ($action === 'product-discount'
 	$jsonResponse->log = array("Not enough rights");
 
 	// output
+	top_httphead('application/json');
 	print json_encode($jsonResponse, JSON_PRETTY_PRINT);
 	$db->close();    // Close $db database opened handler
 	exit;
@@ -153,6 +154,8 @@ if ($action === 'product-discount') {
 	$reshook = $hookmanager->executeHooks('ToolTipformAddInfo', $parameters, $jsonResponse, $action);
 
 	// output
+
+	top_httphead('application/json');
 	print json_encode($jsonResponse, JSON_PRETTY_PRINT);
 }
 
