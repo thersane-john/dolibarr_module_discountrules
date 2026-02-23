@@ -528,7 +528,7 @@ if ($resql)
 	if ($perm)
 	{
 		$btParams = array('attr'=> array('target' => '_blank'));
-		$newcardbutton .= dolGetButtonTitle($langs->trans('ExportDiscountPrices'), '', 'fa fa-file-excel-o', dol_buildpath('discountrules/scripts/interface.php',1).'?action=export-price'.$param, '', 1, $btParams);
+		$newcardbutton .= dolGetButtonTitle($langs->trans('ExportDiscountPrices'), '', intval(DOL_VERSION) < 20 ? 'fa fa-file-excel-o' : 'fa fa-file-excel', dol_buildpath('discountrules/scripts/interface.php',1).'?action=export-price'.$param, '', 1, $btParams);
 	}
 
 	print '<form action="'.$_SERVER["PHP_SELF"].'" method="post" name="formulaire">';
