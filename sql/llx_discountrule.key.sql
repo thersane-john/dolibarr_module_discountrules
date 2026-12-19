@@ -15,15 +15,11 @@
 
 
 
-ALTER TABLE llx_discountrule
-	DROP INDEX rule,
-	DROP INDEX category
-;
+-- The categories moved to the llx_discountrule_category_* tables (update 1.1.0): the old keys on them could not be created
+ALTER TABLE llx_discountrule DROP INDEX rule;
+ALTER TABLE llx_discountrule DROP INDEX category;
 
-ALTER TABLE llx_discountrule
-  ADD KEY rule (entity,fk_category_product,fk_category_supplier,fk_category_company,fk_country,fk_company,from_quantity),
-  ADD KEY category (fk_category_product,fk_category_supplier,fk_category_company)
-;
+ALTER TABLE llx_discountrule ADD KEY rule (entity,fk_country,fk_company,from_quantity);
 
 --ALTER TABLE llx_discountrule ADD CONSTRAINT llx_discountrule_field_id FOREIGN KEY (fk_field) REFERENCES llx_myotherobject(rowid);
 

@@ -4,6 +4,7 @@
 ## Not Released
 
 ## RELEASE 2.27
+- FIX : Keys rule and category of llx_discountrule declared on columns dropped in 1.1.0, never created - *19/12/2026* - 2.27.1
 - NEW : Minimum markup rate by customer or product + refacto in js file - *23/09/2025* - 2.27.0
 
 ## RELEASE 2.26
